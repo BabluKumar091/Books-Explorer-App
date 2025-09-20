@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  scraper:
+    build:
+      context: ./scraper
+    volumes:
+      - ./scraper:/app
+    working_dir: /app
+    command: npm start
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+  
+  server:
+    build:
+      context: ./server
+    volumes:
+      - ./server:/app
+    working_dir: /app
+    command: npm start
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+  
+  client:
+    build:
+      context: ./client
+    volumes:
+      - ./client:/app
+    working_dir: /app
+    command: npm start
+    ports:
+      - "3000:3000"

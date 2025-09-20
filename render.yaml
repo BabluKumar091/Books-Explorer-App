@@ -1,0 +1,23 @@
+services:
+  backend:
+    type: web
+    name: books-scraper-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      NODE_ENV: production
+      MONGODB_URI: <your_mongodb_connection_string>
+    autoDeploy: true
+    healthCheckPath: /api/books
+    healthCheckInterval: 3000
+    healthCheckTimeout: 1000
+    healthCheckRetries: 3
+    healthCheckSuccessThreshold: 1
+    healthCheckFailureThreshold: 3
+    routes:
+      - src: /
+        dest: /api/books
+      - src: /api/*
+        dest: /api/*

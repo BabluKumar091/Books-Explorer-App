@@ -1,0 +1,24 @@
+{
+  "name": "books-scraper",
+  "version": "1.0.0",
+  "description": "A web scraper for extracting book details from books.toscrape.com",
+  "main": "src/scrape.js",
+  "scripts": {
+    "start": "node src/scrape.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "dependencies": {
+    "axios": "^0.21.1",
+    "cheerio": "^1.0.0-rc.10",
+    "mongoose": "^5.10.9",
+    "dotenv": "^8.2.0"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "scraper",
+    "books",
+    "web-scraping"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
